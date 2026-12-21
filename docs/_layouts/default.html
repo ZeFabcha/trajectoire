@@ -1,0 +1,131 @@
+{% comment %}SPDX-License-Identifier: MPL-2.0{% endcomment %}
+{% assign name = page.name | remove: ".md" %}
+{% assign lang = "en" %}
+{% assign root = "./" %}
+{% assign alternate = "fr/" %}
+{% if page.path contains "fr/" %}
+  {% assign lang = "fr" %}
+  {% assign root = "../" %}
+  {% assign alternate = "../" %}
+{% endif %}
+{% if lang == "fr" %}
+  {% assign guide = "Guide" %}
+  {% assign support = "Assistance" %}
+  {% assign privacy = "Confidentialité" %}
+  {% assign other = "English" %}
+  {% assign summary = "Trajets, recharges et leasing de ta XPENG sur iPhone, iPad et Apple Watch." %}
+  {% assign soon = "Bientôt sur l’App Store" %}
+  {% assign download = "Télécharger dans l’App Store" %}
+  {% assign sample = "Essayer avec l’exemple" %}
+  {% assign gallery = "Captures d’écran" %}
+  {% assign more_analytics = "Autres captures de l’onglet Analyses" %}
+{% else %}
+  {% assign guide = "Guide" %}
+  {% assign support = "Support" %}
+  {% assign privacy = "Privacy" %}
+  {% assign other = "Français" %}
+  {% assign summary = "Explore XPENG trips, charging costs and lease mileage on iPhone, iPad and Apple Watch." %}
+  {% assign soon = "Coming soon to the App Store" %}
+  {% assign download = "Download on the App Store" %}
+  {% assign sample = "Try the sample" %}
+  {% assign gallery = "Screenshots" %}
+  {% assign more_analytics = "More analytics screenshots" %}
+{% endif %}
+{% assign store = "" %}
+{% if site.app_store_id and site.app_store_id != "" %}
+  {% assign store = "https://apps.apple.com/app/id" | append: site.app_store_id %}
+{% endif %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trajectoire{% if name == "privacy" %} · {{ privacy }}{% elsif name == "support" %} · {{ support }}{% elsif name == "guide" %} · {{ guide }}{% endif %}</title>
+  <meta name="description" content="{{ summary }}">
+  {% if store != "" %}<meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trajectoire">
+  <meta property="og:title" content="Trajectoire">
+  <meta property="og:description" content="{{ summary }}">
+  <meta property="og:locale" content="{% if lang == 'fr' %}fr_FR{% else %}en_GB{% endif %}">
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url | replace: 'index.html', '' }}">
+  <link rel="alternate" hreflang="{% if lang == 'fr' %}en{% else %}fr{% endif %}" href="{{ site.url }}{{ site.baseurl }}/{% if lang == 'en' %}fr/{% endif %}{% if name != 'index' %}{{ name }}.html{% endif %}">
+  <link rel="apple-touch-icon" href="{{ root }}assets/icon.png">
+  <link rel="icon" href="{{ root }}assets/icon.png">
+  <link rel="stylesheet" href="{{ root }}assets/site.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="./"><img src="{{ root }}assets/icon.png" alt="" width="40" height="40">Trajectoire</a>
+      <a href="guide.html"{% if name == "guide" %} aria-current="page"{% endif %}>{{ guide }}</a>
+      <a href="support.html"{% if name == "support" %} aria-current="page"{% endif %}>{{ support }}</a>
+      <a href="privacy.html"{% if name == "privacy" %} aria-current="page"{% endif %}>{{ privacy }}</a>
+      <a href="{{ alternate }}{{ name }}.html" lang="{% if lang == 'fr' %}en{% else %}fr{% endif %}">{{ other }}</a>
+    </nav>
+  </header>
+  {% if name == "index" %}
+  {% assign intro = content | split: "</p>" | first %}
+  {% assign rest = content | remove_first: intro | remove_first: "</p>" %}
+  <main class="home">
+    <section class="hero">
+      <div class="intro">
+        {{ intro }}</p>
+        <div class="cta">
+          {% if store != "" %}
+            <a class="store" href="{{ store }}"><img src="{{ root }}assets/app-store-badge-{{ lang }}.svg" alt="{{ download }}" height="54"></a>
+          {% endif %}
+          <a class="button" href="{{ root }}demo.zip" download>{{ sample }}</a>
+          {% if store == "" %}
+            <span class="soon">{{ soon }}</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="preview" aria-hidden="true">
+        <img src="{{ root }}assets/analytics-{{ lang }}.png" alt="" width="1320" height="2868">
+        <img src="{{ root }}assets/overview-{{ lang }}.png" alt="" width="1320" height="2868">
+      </div>
+    </section>
+    <section class="gallery" aria-labelledby="screenshots">
+      <h2 id="screenshots">{{ gallery }}</h2>
+      {% include screens.html shots=site.data.screenshots.main %}
+      <p>
+        {% if lang == "fr" %}Ouvre une capture pour voir tout l’écran de l’iPhone ou découvre Trajectoire sur{% else %}Open a preview for the full iPhone screen, or see Trajectoire on{% endif %}
+        <a href="{{ root }}assets/ipad-{{ lang }}.png">iPad</a>
+        {% if lang == "fr" %}et{% else %}and{% endif %}
+        <a href="{{ root }}assets/watch-{{ lang }}.png">Apple Watch</a>.
+      </p>
+      <details id="analytics-screenshots">
+        <summary>{{ more_analytics }}</summary>
+        {% include screens.html shots=site.data.screenshots.analytics %}
+        <p>
+          {% if lang == "fr" %}
+            La <a href="{{ root }}assets/parking-fr.png">vue Stationnement</a> montre comment Trajectoire signale les relevés manquants.
+          {% else %}
+            The <a href="{{ root }}assets/parking-en.png">parking view</a> shows how Trajectoire handles missing readings.
+          {% endif %}
+        </p>
+      </details>
+    </section>
+    <article>
+      {{ rest }}
+    </article>
+  </main>
+  {% else %}
+  <main>
+    <article>
+      {{ content }}
+    </article>
+  </main>
+  {% endif %}
+  <footer>
+    <span>© 2026 Chatelain Fabrice · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">{% if lang == "fr" %}Texte sous CC BY 4.0{% else %}Text under CC BY 4.0{% endif %}</a></span>
+    <a href="guide.html">{{ guide }}</a>
+    <a href="support.html">{{ support }}</a>
+    <a href="privacy.html">{{ privacy }}</a>
+    <a href="https://github.com/ZeFabcha/trajectoire">GitHub</a>
+  </footer>
+</body>
+</html>

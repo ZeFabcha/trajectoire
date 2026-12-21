@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: MPL-2.0
+main:
+  - id: overview
+    en: Monthly overview and battery level
+    fr: Aperçu du mois et niveau de batterie
+  - id: analytics
+    en: Daily consumption and favourite charts
+    fr: Consommation quotidienne et graphiques favoris
+  - id: report
+    en: Monthly report and cost breakdown
+    fr: Bilan mensuel et détail des dépenses
+  - id: trips
+    en: Trip distances and consumption
+    fr: Trajets et consommation
+  - id: charging
+    en: Charging sessions, energy and costs
+    fr: Recharges, énergie et coûts
+  - id: lease
+    en: Lease mileage and forecast
+    fr: Kilométrage et prévision du leasing
+
+analytics:
+  - id: driving
+    en: Driving time by speed range
+    fr: Temps de conduite par tranche de vitesse
+  - id: battery
+    en: Daily battery temperature readings
+    fr: Températures quotidiennes de la batterie
+  - id: charging-curves
+    en: Charging curves for 14 sessions, including a 120 kW fast charge
+    fr: Courbes de 14 recharges, dont une recharge rapide à 120 kW
+  - id: tyres
+    en: Daily pressure readings for each tyre
+    fr: Pression quotidienne de chaque pneu
+  - id: speed
+    en: Energy and time compared at 100 and 120 km/h
+    fr: Comparaison de la consommation et du temps de trajet à 100 et 120 km/h
+  - id: activity
+    en: Driving time by hour of the day
+    fr: Temps de conduite selon l’heure de la journée
+  - id: compare
+    en: Compare distance and energy use across two periods
+    fr: Comparaison des distances et de la consommation sur deux périodes
+  - id: create
+    en: Create a custom chart with a metric and chart style
+    fr: Choix de la mesure et du style pour créer un graphique personnalisé
+  - id: favourites
+    en: Favourite charts showing daily consumption and charging curves together
+    fr: Consommation quotidienne et courbes de recharge réunies dans les favoris

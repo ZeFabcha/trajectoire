@@ -1,0 +1,8 @@
+{% comment %}SPDX-License-Identifier: MPL-2.0{% endcomment %}
+<div class="screens">
+  {% for shot in include.shots %}
+    <a href="{{ root }}assets/{{ shot.id }}-{{ lang }}.png">
+      <img src="{{ root }}assets/preview-{{ shot.id }}-{{ lang }}.png" alt="{{ shot[lang] | escape }}" width="660" height="1434" loading="lazy">
+    </a>
+  {% endfor %}
+</div>

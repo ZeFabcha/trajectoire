@@ -1,0 +1,34 @@
+# Xcode and macOS
+.DS_Store
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcarchive
+*.ipa
+*.dSYM
+__pycache__/
+
+# Local signing settings and credentials
+Local.xcconfig
+*.mobileprovision
+*.p12
+*.p8
+*.pem
+.env
+.env.*
+
+# Personal exports, backups and reports
+*.zip
+*.csv
+*.json.local
+*.plist
+!WidgetInfo.plist
+*.pdf
+!docs/demo.zip
+
+# Generated fixtures, local release materials and site builds
+/Tests/Examples/
+/Publication/
+/docs/_site/
+/docs/.jekyll-cache/

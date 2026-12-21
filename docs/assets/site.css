@@ -1,0 +1,104 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+
+:root {
+  color-scheme: light dark;
+  --page: #f7faf9;
+  --ink: #102933;
+  --body: #39535a;
+  --accent: #006b5c;
+  --button: #005e53;
+  --line: #d1e2df;
+  --glow: #c2f5e6;
+  font: 112.5%/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b171f;
+    --ink: #f1faf9;
+    --body: #c2d5d7;
+    --accent: #63edcf;
+    --button: #016454;
+    --line: #283c44;
+    --glow: #154b49;
+  }
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--page); color: var(--body) }
+nav, main, footer { width: min(90%, 62rem); margin: auto }
+header { border-bottom: 1px solid var(--line) }
+nav, footer { display: flex; align-items: center; gap: 1.6rem; font-size: .88rem; padding: 1.1rem 0 }
+nav a, footer a { text-decoration: none; font-weight: 550 }
+nav a { color: var(--body) }
+.brand { display: flex; align-items: center; gap: .65rem; font-size: 1.2rem; letter-spacing: -.04em; color: var(--ink); font-weight: 700 }
+.brand, footer span { margin-right: auto }
+a { color: var(--accent); text-underline-offset: .2em }
+a:hover, [aria-current] { text-decoration: underline; text-decoration-thickness: 2px }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+main { padding: 4rem 0 5rem }
+article { max-width: 40rem; margin: auto }
+h1, h2, strong { color: var(--ink) }
+h1, h2 { text-wrap: balance; line-height: 1.1; letter-spacing: -.045em }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 1.25rem }
+h2 { margin: 2.3rem 0 .85rem; font-size: 1.45rem; line-height: 1.23; letter-spacing: -.025em }
+li { padding: 0 0 .6rem .25rem }
+li::marker { color: var(--accent); font-weight: 700 }
+ol, ul { padding-left: 1.3rem }
+p { margin: 0 0 1rem }
+/* GitHub renders the Markdown navigation inline. The website has its own header. */
+main:not(.home) h1 + p { display: none }
+.home { padding-top: 3rem }
+.hero { display: grid; grid-template-columns: 1.14fr 1fr; align-items: center; column-gap: 2rem }
+.hero h1 { font-size: clamp(2.8rem, 5.3vw, 4.5rem); line-height: 1.01 }
+.hero p { font-size: 1.14rem; line-height: 1.5; max-width: 32rem }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin-top: 1.8rem }
+.cta .store img { display: block; height: 54px; width: auto }
+.soon, .button {
+  display: inline-block; padding: .8rem 1.3rem; font-size: 1rem; font-weight: 650; border-radius: 2rem; text-decoration: none
+}
+.button { color: white; background: var(--button) }
+.button::after { content: " ↓"; padding-left: .4rem }
+.button:hover { background: #00483f; text-decoration: none }
+.soon { color: var(--ink); border: 2px solid var(--line); font-weight: 600 }
+.gallery { margin-top: 4rem; border-top: 1px solid var(--line); text-align: center }
+.screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 48rem; margin: 1.5rem auto 1rem }
+.screens a { border-radius: 10% / 4.6% }
+.screens img { display: block; width: 100%; height: auto; border-radius: inherit }
+.gallery p { font-size: .9rem }
+.gallery details { scroll-margin-top: 1.5rem }
+.gallery summary {
+  width: fit-content; margin: 1.25rem auto 0; padding: .65rem 1.15rem; cursor: pointer; text-wrap: balance;
+  border: 1px solid var(--line); border-radius: 2rem; font-weight: 600; color: var(--accent)
+}
+.gallery summary:hover, .gallery details[open] summary { background: var(--glow) }
+.gallery summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+.home article { max-width: 62rem }
+.home article > * { max-width: 40rem }
+.home article ul:has(> li > strong) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin: 0 0 1.2rem; max-width: none }
+.home article ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)) }
+.home article ul:has(> li > strong) li { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 1rem; line-height: 1.5 }
+.home article li strong { display: inline-block; margin-bottom: .25rem }
+.preview { aspect-ratio: .92; width: 100%; position: relative; background: radial-gradient(closest-side, var(--glow), transparent) }
+.preview img {
+  position: absolute; width: 48%; height: auto; border: 4px solid #17232b; border-radius: 15% / 7%;
+  box-shadow: 0 1.2rem 2rem #0e37442b
+}
+.preview img:first-child { right: 6%; bottom: 0; transform: rotate(6deg) }
+.preview img:last-child { left: 5%; top: 0; transform: rotate(-5deg) }
+footer { border-top: 1px solid var(--line); padding-block: 2rem }
+@media (max-width: 800px) {
+  .hero { display: flex; flex-direction: column; text-align: center }
+  .hero p { margin-inline: auto }
+  .cta { justify-content: center }
+  .preview { width: min(85%, 21rem); margin: 2rem auto 0 }
+  .screens {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74%, 17rem);
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: .5rem
+  }
+  .screens a { scroll-snap-align: center }
+  main { padding-block: 2.7rem }
+  nav, footer { gap: 1rem; flex-wrap: wrap }
+}
+@media (max-width: 560px) {
+  nav, footer { justify-content: center; gap: .6rem 1.3rem }
+  .brand, footer span { width: 100%; justify-content: center; text-align: center }
+}

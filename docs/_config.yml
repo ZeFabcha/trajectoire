@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MPL-2.0
+title: Trajectoire
+url: https://zefabcha.github.io
+baseurl: /trajectoire
+# Once Trajectoire is live, set app_store_id to its numeric Apple ID (App Store
+# Connect → App Information → Apple ID), and add Apple's official badges as
+# assets/app-store-badge-en.svg and assets/app-store-badge-fr.svg from
+# https://developer.apple.com/app-store/marketing/guidelines/. The home pages
+# then show the badge and Safari shows the Smart App Banner. Until then they
+# show "Coming soon to the App Store".
+app_store_id: ""
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+  - jekyll-default-layout
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

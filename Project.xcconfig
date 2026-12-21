@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
+
+// Optional signing overrides for this checkout.
+#include? "Local.xcconfig"
